@@ -226,7 +226,7 @@ function renderLinks(){
     <a class="btn ghost" href="https://wa.me/${esc(l.t)}" target="_blank" rel="noopener" data-a="wa">2. Abrir WhatsApp</a>
     <textarea class="manual" readonly hidden></textarea></li>`).join("");
 }
-function msgFor(l){return `🎄 ¡Hola, ${l.g}! Ya se hizo el sorteo del amigo secreto.\n\n🎁 Abre este enlace para ver tu amigo secreto:\n${BASE}#${l.c}`+(l.m?`\n\n💰 Regalo mínimo: ${l.m}`:"")+(l.f?`\n📅 Intercambio: ${l.f}`:"")+`\n\n🤫 Es solo para ti, ¡no se lo cuentes a nadie!`}
+function msgFor(l){return `🎄 ¡Hola, ${l.g}! Hicimos un *nuevo sorteo* del amigo secreto.\n\n❌ El link anterior ya no vale, usa este.\n\n🎁 Abre este enlace para ver tu amigo secreto:\n${BASE}#${l.c}`+(l.m?`\n\n💰 Regalo mínimo: ${l.m}`:"")+(l.f?`\n📅 Intercambio: ${l.f}`:"")+`\n\n🤫 Es solo para ti, ¡no se lo cuentes a nadie!`}
 function save(){try{localStorage.setItem("as-links",JSON.stringify(links))}catch(e){}}
 $("list").addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const li=b.closest("li"),l=links[+li.dataset.i];
   if(b.dataset.a==="copy"){const txt=msgFor(l),ta=li.querySelector(".manual");
